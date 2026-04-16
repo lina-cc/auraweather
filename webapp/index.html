@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Clima de forma elegante</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Aura<span class="dot">.</span></h1>
+            <p class="subtitle">Encuentra el pronóstico en cualquier rincón del mundo</p>
+            <form id="search-form">
+                <div class="input-glass">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="city-input" placeholder="Ej: Lima, Madrid, Tokyo..." autocomplete="off">
+                    <button type="submit">Buscar</button>
+                </div>
+            </form>
+        </header>
+
+        <main id="weather-dashboard" class="hidden">
+            <div id="loader" class="hidden">
+                <div class="spinner"></div>
+                <p>Buscando las nubes...</p>
+            </div>
+
+            <div id="error-message" class="hidden glass-panel error">
+                <p id="error-text">No se pudo encontrar la ciudad.</p>
+            </div>
+
+            <div id="unified-view" class="hidden">
+                <!-- Current Weather -->
+                <section class="current-weather glass-panel zoom-in">
+                    <div class="location-header">
+                        <h2 id="location-name">--</h2>
+                        <span id="location-country" class="badge">--</span>
+                    </div>
+                    
+                    <div class="main-weather">
+                        <div class="emoji-huge" id="current-emoji">🌤️</div>
+                        <div class="temp-display">
+                            <span id="current-temp">--</span><span class="unit">°C</span>
+                        </div>
+                        <p id="current-condition" class="condition">--</p>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <span class="metric-icon">💧</span>
+                            <div class="metric-info">
+                                <p class="metric-label">Humedad</p>
+                                <p id="current-humidity" class="metric-value">--%</p>
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-icon">💨</span>
+                            <div class="metric-info">
+                                <p class="metric-label">Viento</p>
+                                <p id="current-wind" class="metric-value">-- km/h</p>
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-icon">🌧️</span>
+                            <div class="metric-info">
+                                <p class="metric-label">Precipitación</p>
+                                <p id="current-precip" class="metric-value">-- mm</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5 Day Forecast -->
+                <section class="forecast-section fade-in">
+                    <h3>Próximos 5 días</h3>
+                    <div class="forecast-grid" id="forecast-container">
+                        <!-- Filled by JS -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Main Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
